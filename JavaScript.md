@@ -6,9 +6,25 @@
 
 文字列テンプレートリテラルを使用
 
-```
+```js
 const variable = 'fuga';
 console.log(`hoge:${variable}`);  // hoge:fuga
+```
+
+## 分割代入
+
+対応するプロパティがない場合、デフォルト値を設定できる
+
+```js
+const { a, b, c = 3 } = { a: 1 };
+console.log(a, b, c);  // 1 undefined 3
+```
+
+残余プロパティはオブジェクトにまとまる
+
+```js
+const { a, b, ...rest } = { a: 0, b: 1, x: 10, y: 20 };
+console.log(a, b, rest);  // 0 1 { x: 10, y: 20 }
 ```
 
 ## オブジェクトのコピー
@@ -18,8 +34,16 @@ console.log(`hoge:${variable}`);  // hoge:fuga
 プロパティにオブジェクトがあると、そのオブジェクトは参照渡しになるので注意
 
 ```js
-const srcObj = {value: 'hoge'};
+const srcObj = { value: 'hoge' };
 const destObj = Object.assign({}, srcObj);
+console.log(destObj);  // { value: 'hoge' }
+```
+
+スプレッド構文を使用
+
+```js
+const srcObj = { value: 'hoge' };
+const destObj = { ...srcObj };
 console.log(destObj);  // { value: 'hoge' }
 ```
 
@@ -28,7 +52,7 @@ JSONのAPIを使用
 Dateオブジェクト、function、undefined等はコピーできないので注意
 
 ```js
-const srcObj = {value: 'hoge'};
+const srcObj = { value: 'hoge' };
 const destObj = JSON.parse(JSON.stringify(srcObj));
 console.log(destObj);  // { value: 'hoge' }
 ```
@@ -94,7 +118,7 @@ console.log(getTriangle(4,3)); // 6
 一文の場合、{}、returnを省略
 
 ```js
-const items = [5,2,7,8,3,1,6,8,4];
+const items = [5, 2, 7, 8, 3, 1, 6, 8, 4];
 const result = items.filter(item => item < 5); // 5よりも小さい数値だけを抽出
 console.log(result); // [2, 3, 1, 4]
 ```
